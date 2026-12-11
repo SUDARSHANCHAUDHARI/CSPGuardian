@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 from apps.api.app.cli import analyze_scan
-from apps.api.app.services.header_scanner import load_header_fixture
+from apps.api.app.services.header_scanner import load_header_fixture, scan_url
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,6 +60,10 @@ class CSPGuardianTests(unittest.TestCase):
             self.assertGreaterEqual(len(findings), 5)
             self.assertGreaterEqual(matrix["failed"], 3)
             self.assertGreaterEqual(len(remediation), 5)
+
+    def test_scan_url_rejects_non_http_schemes(self) -> None:
+        with self.assertRaises(ValueError):
+            scan_url(FIXTURE.as_uri())
 
 
 if __name__ == "__main__":
