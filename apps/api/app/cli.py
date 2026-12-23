@@ -57,6 +57,9 @@ def main() -> None:
     source.add_argument("--fixture", type=Path)
     parser.add_argument("--out-dir", type=Path, default=Path("data/reports"))
     args = parser.parse_args()
+    for path in [args.fixture] if args.fixture else []:
+        if path.is_dir() or not path.exists():
+            parser.error(f"input file not found: {path}")
 
     scan = scan_url(args.url) if args.url else load_header_fixture(args.fixture)
     summary, findings = analyze_scan(scan)
