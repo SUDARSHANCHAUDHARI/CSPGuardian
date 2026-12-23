@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cspguardian"
-version = "1.0.0"
+version = "1.0.2"
 description = "Website security header and iframe policy analyzer for CSP, cookies, CORS, and framing risks"
 readme = "README.md"
 license = { file = "LICENSE" }
