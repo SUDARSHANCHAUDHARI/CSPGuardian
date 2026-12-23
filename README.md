@@ -76,11 +76,12 @@ python3 main.py --url https://example.com --out-dir reports
 
 Generated outputs in `reports/`:
 
-- `headers.json` — captured response headers
+- `scan.json` — captured response headers
 - `findings.json` — flagged policy gaps
 - `summary.json` — risk score and severity counts
 - `report.md` — Markdown header / CSP report
-- `triage.md` — analyst triage checklist
+- `header-matrix.json` — per-header status
+- `remediation-plan.json` — suggested fixes
 
 ## Project Structure
 
